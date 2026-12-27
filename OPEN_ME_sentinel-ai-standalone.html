@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SENTINEL AI — Context-Aware Financial AI Security Gateway</title>
+  <style>
+:root {
+  --bg: #0b1120;
+  --bg-elev: #111827;
+  --card: #131c2e;
+  --card-2: #172238;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(56, 189, 248, 0.35);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.18);
+  --emerald: #34d399;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --indigo: #818cf8;
+  --radius: 12px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at top left, #10203a 0%, var(--bg) 42%, #070b14 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+.app-shell {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 18px 22px 48px;
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+}
+
+.brand-title {
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chip {
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+/* Buttons */
+.btn {
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #fff;
+  padding: 12px 18px;
+  font-size: 0.94rem;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+}
+
+.btn-success {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: var(--emerald);
+}
+
+.btn-danger {
+  background: rgba(244, 63, 94, 0.14);
+  border-color: rgba(251, 113, 133, 0.45);
+  color: var(--rose);
+}
+
+.btn-ghost {
+  background: transparent;
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 0.78rem;
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: 14px;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.tab {
+  background: rgba(19, 28, 46, 0.65);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.tab:hover {
+  color: var(--text);
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.tab.active {
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--accent);
+  border-color: var(--border-strong);
+}
+
+.tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tab-count {
+  font-size: 0.72rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.2);
+  color: var(--amber);
+}
+
+.tab-count.muted {
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--muted);
+}
+
+/* KPI Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.kpi-label {
+  font-size: 0.76rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kpi-value {
+  font-size: 1.72rem;
+  font-weight: 700;
+  margin: 4px 0 2px;
+  color: var(--accent);
+}
+
+.kpi-value.accent-rose { color: var(--rose); }
+.kpi-value.accent-amber { color: var(--amber); }
+.kpi-value.accent-emerald { color: var(--emerald); }
+
+.kpi-meta {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+/* Pipeline Bar */
+.pipeline-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(19, 28, 46, 0.75);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.pipe-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.pipe-step.active {
+  color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.pipe-step.warn {
+  color: var(--amber);
+  background: rgba(251, 191, 36, 0.14);
+}
+
+.pipe-step.ok {
+  color: var(--emerald);
+  background: rgba(52, 211, 153, 0.12);
+}
+
+.step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+}
+
+.pipe-arrow {
+  color: rgba(148, 163, 184, 0.45);
+}
+
+/* Panels & Cards */
+.panel-view {
+  display: none;
+}
+
+.panel-view.active {
+  display: block;
+}
+
+.grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.card-header h2 {
+  font-size: 1.04rem;
+  font-weight: 700;
+}
+
+.muted-text {
+  font-size: 0.81rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Form Controls */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.form-row-3 {
+  display: grid;
+  grid-template-columns: 110px 1fr 140px;
+  gap: 8px;
+}
+
+.field {
+  margin-bottom: 10px;
+}
+
+.field label {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+select, input[type="text"], input[type="number"], textarea {
+  width: 100%;
+  background: #0b1323;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.84rem;
+  font-family: inherit;
+}
+
+textarea {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.48;
+  resize: vertical;
+}
+
+select:focus, input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.policy-hint {
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 9px;
+  padding: 9px 11px;
+  font-size: 0.79rem;
+  color: #cfe9ff;
+  margin-bottom: 12px;
+}
+
+.simulation-box {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 8px;
+}
+
+.sim-title {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.81rem;
+  color: var(--text);
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.toggle-row input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+
+.action-config {
+  border-top: 1px dashed var(--border);
+  padding-top: 10px;
+  margin-top: 6px;
+}
+
+/* Badges */
+.badge-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge-live { background: rgba(52, 211, 153, 0.16); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.3); }
+.badge-cyan { background: rgba(56, 189, 248, 0.16); color: var(--accent); }
+.badge-emerald { background: rgba(52, 211, 153, 0.16); color: var(--emerald); }
+.badge-amber { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
+.badge-rose { background: rgba(251, 113, 133, 0.18); color: var(--rose); }
+.badge-indigo { background: rgba(129, 140, 248, 0.18); color: var(--indigo); }
+
+/* Results */
+.empty-state {
+  text-align: center;
+  padding: 58px 20px;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  font-size: 0.88rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.result-block {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.block-header h3 {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.entity-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.entity-chip {
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #bae6fd;
+  font-family: var(--mono);
+}
+
+.code-box {
+  background: #080f1d;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  font-family: var(--mono);
+  font-size: 0.73rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 220px;
+  overflow-y: auto;
+  color: #dbeafe;
+}
+
+.hl-mask {
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+  border-radius: 3px;
+  padding: 0 3px;
+  font-weight: 600;
+}
+
+.hl-partial {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fde68a;
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+.hl-token {
+  background: rgba(129, 140, 248, 0.22);
+  color: #c7d2fe;
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+.hl-redact {
+  background: rgba(251, 113, 133, 0.22);
+  color: #fecdd3;
+  border-radius: 3px;
+  padding: 0 3px;
+  font-weight: 600;
+}
+
+.sub-toggle {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.mini-btn {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.73rem;
+  padding: 4px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mini-btn.active {
+  color: var(--accent);
+  border-color: var(--border-strong);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+/* Spend & Entity Bars */
+.spend-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 90px;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.78rem;
+}
+
+.bar-track {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 999px;
+  height: 9px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0ea5e9, #6366f1);
+  border-radius: 999px;
+}
+
+.bar-val {
+  text-align: right;
+  font-family: var(--mono);
+  color: var(--muted);
+}
+
+/* Approvals List */
+.approvals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.approval-card {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.approval-main {
+  flex: 1;
+  min-width: 260px;
+}
+
+.approval-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.approval-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 4px 0;
+}
+
+.approval-reason {
+  font-size: 0.77rem;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.7);
+  border-left: 3px solid var(--accent);
+  padding: 6px 9px;
+  border-radius: 4px;
+}
+
+.approval-btns {
+  display: flex;
+  gap: 8px;
+}
+
+/* Tables */
+.filter-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-group input {
+  width: 230px;
+}
+
+.filter-group select {
+  width: auto;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.data-table, .policy-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.data-table th, .data-table td, .policy-matrix th, .policy-matrix td {
+  text-align: left;
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.data-table th, .policy-matrix th {
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.data-table tr:hover td {
+  background: rgba(56, 189, 248, 0.04);
+}
+
+.policy-cell-btn {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: transform 0.12s ease;
+}
+
+.policy-cell-btn:hover {
+  transform: scale(1.03);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.mode-MASK { background: rgba(56, 189, 248, 0.16); color: var(--accent); }
+.mode-PARTIAL_MASK { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
+.mode-TOKENIZE { background: rgba(129, 140, 248, 0.18); color: var(--indigo); }
+.mode-ALLOW { background: rgba(52, 211, 153, 0.16); color: var(--emerald); }
+.mode-BLOCK { background: rgba(251, 113, 133, 0.2); color: var(--rose); }
+
+.policy-limits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.limit-card {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.78rem;
+}
+
+.limit-card h4 {
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+
+/* Metrics & Architecture */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.metric-box {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.metric-box .label {
+  font-size: 0.73rem;
+  color: var(--muted);
+}
+
+.metric-box .val {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.section-sub {
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.arch-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.arch-node {
+  width: 100%;
+  text-align: center;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.arch-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.arch-desc {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.arch-box-group {
+  width: 100%;
+  background: rgba(56, 189, 248, 0.07);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.arch-group-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 10px;
+  letter-spacing: 0.05em;
+}
+
+.arch-inner-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.arch-sub {
+  background: #0b1323;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.75rem;
+}
+
+.arch-sub span {
+  color: var(--muted);
+  font-size: 0.71rem;
+}
+
+.arch-arrow-down {
+  color: var(--accent);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.note-box {
+  margin-top: 14px;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  border-radius: 9px;
+  padding: 10px;
+  font-size: 0.77rem;
+  color: #fde68a;
+}
+
+.action-card-inline {
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* Toasts */
+.toast-container {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 999;
+}
+
+.toast {
+  background: #0f172a;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+/* Responsive */
+@media (max-width: 1040px) {
+  .grid-2col { grid-template-columns: 1fr; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .policy-limits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .form-row, .form-row-3, .kpi-strip, .policy-limits-grid, .arch-inner-grid, .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  .bar-row { grid-template-columns: 100px 1fr 74px; }
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.3 12 22.8C16.6 21.3 20 16.8 20 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="2" fill="rgba(56,189,248,0.16)"/>
+            <path d="M8.5 12.2L10.8 14.5L15.8 9.5" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">SENTINEL AI <span class="badge-pill badge-live">GATEWAY ONLINE</span></div>
+          <div class="brand-sub">Context-Aware Security Gateway for Financial AI &bull; 100% Synthetic Demo Data</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="chip" id="engineBadge">Engine: Loading...</span>
+        <button class="btn btn-ghost" id="resetDemoBtn" title="Reset database & policies to initial demo state">
+          Reset Demo
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="gateway">
+        <span class="tab-dot"></span> Gateway Console
+      </button>
+      <button class="tab" data-tab="approvals">
+        Action Approvals <span class="tab-count" id="pendingTabBadge">0</span>
+      </button>
+      <button class="tab" data-tab="audit">
+        Explainable Audit Trail <span class="tab-count muted" id="auditTabBadge">0</span>
+      </button>
+      <button class="tab" data-tab="policy">
+        Policy Studio
+      </button>
+      <button class="tab" data-tab="metrics">
+        Metrics &amp; Architecture
+      </button>
+    </nav>
+
+    <!-- Live KPI Strip -->
+    <section class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-label">PII Fields Masked</div>
+        <div class="kpi-value" id="kpiMasked">0</div>
+        <div class="kpi-meta" id="kpiDetectedMeta">0 total detected</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Outbound Leaks Stopped</div>
+        <div class="kpi-value accent-rose" id="kpiLeaks">0</div>
+        <div class="kpi-meta" id="kpiLeakRate">100% interception</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pending Approvals</div>
+        <div class="kpi-value accent-amber" id="kpiPending">0</div>
+        <div class="kpi-meta" id="kpiBlockedMeta">0 hard-blocked</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg Gateway Latency</div>
+        <div class="kpi-value accent-emerald" id="kpiLatency">0 ms</div>
+        <div class="kpi-meta" id="kpiAccuracy">100% detection accuracy</div>
+      </div>
+    </section>
+
+    <!-- Main Tab Views -->
+    <main class="main-content">
+
+      <!-- TAB 1: GATEWAY CONSOLE -->
+      <section class="panel-view active" id="tab-gateway">
+        <div class="pipeline-strip">
+          <div class="pipe-step" id="pipe1"><span class="step-num">1</span> Task-Aware Protection</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" id="pipe2"><span class="step-num">2</span> Financial AI Model</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" id="pipe3"><span class="step-num">3</span> Two-Way Privacy DLP</div>
+          <div class="pipe-arrow">&rarr;</div>
+          <div class="pipe-step" id="pipe4"><span class="step-num">4</span> Action Auth &amp; Audit</div>
+        </div>
+
+        <div class="grid-2col">
+          <!-- Input Column -->
+          <div class="card">
+            <div class="card-header">
+              <h2>1. User Request &amp; Financial Document</h2>
+              <label class="btn btn-sm btn-ghost upload-label">
+                Upload .txt / .csv / .pdf
+                <input type="file" id="fileUploadInput" accept=".txt,.csv,.pdf" hidden />
+              </label>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="sampleSelect">Synthetic Sample Document</label>
+                <select id="sampleSelect"></select>
+              </div>
+              <div class="field">
+                <label for="taskSelect">User Task (Policy Context)</label>
+                <select id="taskSelect">
+                  <option value="expense_analysis">Expense Analysis (Strict Masking)</option>
+                  <option value="tax_summary">Tax Summary Prep (Partial PAN)</option>
+                  <option value="fraud_review">Fraud &amp; Anomaly Review (Tokenized UPI)</option>
+                  <option value="payment_assistant">Payment Assistant (₹ Limit Gating)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="policy-hint" id="taskPolicyHint"></div>
+
+            <div class="field">
+              <label for="docTextarea">Document Input (Editable — 100% Synthetic)</label>
+              <textarea id="docTextarea" rows="12" spellcheck="false"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="promptInput">User Prompt to AI</label>
+              <input type="text" id="promptInput" value="Summarize my spending categories and highlight unusual expenses." />
+            </div>
+
+            <div class="simulation-box">
+              <div class="sim-title">Interactive Safeguard Stress-Tests</div>
+              <label class="toggle-row">
+                <input type="checkbox" id="simLeakToggle" checked />
+                <span><strong>Simulate Outbound AI Leak</strong> — test Safeguard 2 redacting PAN, phone &amp; UPI echoed in the AI reply</span>
+              </label>
+              <label class="toggle-row">
+                <input type="checkbox" id="simActionToggle" checked />
+                <span><strong>Simulate AI-Requested Action</strong> — test Safeguard 3 authorization &amp; approval gating</span>
+              </label>
+
+              <div class="action-config" id="actionConfigPanel">
+                <div class="field">
+                  <label for="actionPresetSelect">Preset Action</label>
+                  <select id="actionPresetSelect"></select>
+                </div>
+                <div class="form-row-3">
+                  <div class="field">
+                    <label for="actionAmount">Amount (₹)</label>
+                    <input type="number" id="actionAmount" value="5000" min="1" step="50" />
+                  </div>
+                  <div class="field">
+                    <label for="actionRecipient">Recipient UPI / Ref</label>
+                    <input type="text" id="actionRecipient" value="arjun.mehta@oksbi" />
+                  </div>
+                  <div class="field">
+                    <label for="actionType">Action Type</label>
+                    <select id="actionType">
+                      <option value="transfer_funds">transfer_funds</option>
+                      <option value="bill_pay">bill_pay</option>
+                      <option value="export_raw_data">export_raw_data</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="runGatewayBtn">
+              Run Through SENTINEL AI Gateway
+            </button>
+          </div>
+
+          <!-- Output Column -->
+          <div class="card">
+            <div class="card-header">
+              <h2>2. Live Gateway Output</h2>
+              <span class="chip" id="lastRunMeta">Ready to inspect</span>
+            </div>
+
+            <div id="gatewayEmptyState" class="empty-state">
+              <p>Click <strong>"Run Through SENTINEL AI Gateway"</strong> to inspect task-aware masking, two-way leak redaction, action authorization, and audit logging in real time.</p>
+            </div>
+
+            <div id="gatewayResults" class="hidden">
+              <!-- Safeguard 1 Diff -->
+              <div class="result-block">
+                <div class="block-header">
+                  <h3>Safeguard 1 &bull; Task-Aware Masked Context</h3>
+                  <span class="badge-pill badge-cyan" id="inboundBadge">0 masked</span>
+                </div>
+                <div class="entity-chips" id="inboundEntityChips"></div>
+                <pre class="code-box" id="sanitizedPreview"></pre>
+              </div>
+
+              <!-- Expense Summary Bars -->
+              <div class="result-block">
+                <div class="block-header">
+                  <h3>AI Financial Insight (Computed on Masked Data Only)</h3>
+                  <span class="badge-pill badge-emerald" id="analyticsTotalBadge">₹0</span>
+                </div>
+                <div class="spend-bars" id="spendBars"></div>
+              </div>
+
+              <!-- Safeguard 2 Two-Way DLP -->
+              <div class="result-block">
+                <div class="block-header">
+                  <h3>Safeguard 2 &bull; Outbound Two-Way Privacy Check</h3>
+                  <span class="badge-pill" id="dlpStatusBadge">CLEAN</span>
+                </div>
+                <div class="sub-toggle">
+                  <button class="mini-btn active" data-resp-view="safe">Delivered (Protected) Response</button>
+                  <button class="mini-btn" data-resp-view="raw">Raw AI Output (Before DLP)</button>
+                </div>
+                <pre class="code-box" id="aiResponseBox"></pre>
+              </div>
+
+              <!-- Safeguard 3 Action Auth -->
+              <div class="result-block hidden" id="actionResultBlock">
+                <div class="block-header">
+                  <h3>Safeguard 3 &bull; Action Authorisation Decision</h3>
+                  <span class="badge-pill" id="actionStatusBadge">PENDING</span>
+                </div>
+                <div class="action-card-inline" id="actionInlineDetails"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: APPROVALS QUEUE -->
+      <section class="panel-view" id="tab-approvals">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Human-in-the-Loop Action Authorisation Queue</h2>
+              <p class="muted-text">AI-requested simulated transactions paused or blocked by SENTINEL AI's policy limits.</p>
+            </div>
+            <div class="filter-group">
+              <select id="actionFilterSelect">
+                <option value="">All Statuses</option>
+                <option value="PENDING">Pending Approval</option>
+                <option value="APPROVED">Approved</option>
+                <option value="REJECTED">Rejected</option>
+                <option value="BLOCKED">Blocked</option>
+                <option value="AUTO_ALLOWED">Auto-Allowed</option>
+              </select>
+            </div>
+          </div>
+          <div id="approvalsList" class="approvals-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: AUDIT TRAIL -->
+      <section class="panel-view" id="tab-audit">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Explainable Audit Trail (SQLite)</h2>
+              <p class="muted-text">Every inbound mask, outbound DLP redaction, policy check, and user decision is recorded with its exact reason.</p>
+            </div>
+            <div class="filter-group">
+              <input type="text" id="auditSearchInput" placeholder="Search reason, task, or decision..." />
+              <select id="auditEventFilter">
+                <option value="">All Events</option>
+                <option value="INBOUND_SCAN">Inbound Scan</option>
+                <option value="OUTBOUND_DLP">Outbound DLP</option>
+                <option value="ACTION_AUTH">Action Auth</option>
+                <option value="USER_DECISION">User Decision</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Time (UTC)</th>
+                  <th>Stage</th>
+                  <th>Task</th>
+                  <th>Decision</th>
+                  <th>Severity</th>
+                  <th>Explanation (Why)</th>
+                  <th>Latency</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: POLICY STUDIO -->
+      <section class="panel-view" id="tab-policy">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Task-Aware Policy Studio</h2>
+              <p class="muted-text">Click any cell to change how SENTINEL AI handles sensitive fields per task. Changes apply immediately to the Gateway Console.</p>
+            </div>
+            <button class="btn btn-sm btn-ghost" id="resetPoliciesBtn">Restore Default Policies</button>
+          </div>
+          <div class="table-wrap">
+            <table class="policy-matrix" id="policyMatrixTable"></table>
+          </div>
+          <div class="policy-limits-grid" id="policyLimitsGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: METRICS & ARCHITECTURE -->
+      <section class="panel-view" id="tab-metrics">
+        <div class="grid-2col">
+          <div class="card">
+            <div class="card-header">
+              <h2>Evaluation Metrics (Prototype Telemetry)</h2>
+            </div>
+            <div class="metrics-grid" id="metricsDetailGrid"></div>
+            <h3 class="section-sub">Sensitive Entities Protected</h3>
+            <div class="spend-bars" id="entityBreakdownBars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>SENTINEL AI Gateway Architecture</h2>
+            </div>
+            <div class="arch-diagram">
+              <div class="arch-node">
+                <div class="arch-title">User / Financial App</div>
+                <div class="arch-desc">Uploads statement (.txt/.csv/.pdf) + selects task</div>
+              </div>
+              <div class="arch-arrow-down">&#8595;</div>
+              <div class="arch-box-group">
+                <div class="arch-group-label">SENTINEL AI SECURITY GATEWAY (SQLite Audit + Policy Engine)</div>
+                <div class="arch-inner-grid">
+                  <div class="arch-sub">
+                    <strong>1. Task-Aware Masking</strong>
+                    <span>Presidio-style PII detector + minimal context filter</span>
+                  </div>
+                  <div class="arch-sub">
+                    <strong>2. Two-Way DLP</strong>
+                    <span>Inspects outbound AI text &amp; redacts leaks</span>
+                  </div>
+                  <div class="arch-sub">
+                    <strong>3. Action Authorisation</strong>
+                    <span>Checks ₹ limits &amp; pauses for user approval</span>
+                  </div>
+                  <div class="arch-sub">
+                    <strong>4. Explainable Audit</strong>
+                    <span>Every decision &amp; rationale stored in SQLite</span>
+                  </div>
+                </div>
+              </div>
+              <div class="arch-arrow-down">&#8595;</div>
+              <div class="arch-node">
+                <div class="arch-title">External / Local Financial AI Model</div>
+                <div class="arch-desc">Receives ONLY minimized, masked context — never raw PAN, Aadhaar, or account numbers</div>
+              </div>
+            </div>
+            <div class="note-box">
+              <strong>Prototype Disclaimer:</strong> All accounts, identities, UPI handles, and transactions in this working model are 100% synthetic. No real money moves and no personal data is transmitted externally.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script>
+
+/* Self-contained browser runtime shim (no server required) */
+const _EMBEDDED_SAMPLES = {"documents": [{"id": "hdfc_statement_oct", "title": "Monthly Bank Statement (Synthetic)", "subtitle": "Personal savings account \u2014 8 transactions, full PII header", "default_task": "expense_analysis", "content": "HDFC-DEMO BANK LIMITED \u2014 SYNTHETIC STATEMENT\nAccount Holder: Priya Sharma\nPAN: ABCDE1234F\nAadhaar: 4523 8910 3476\nAccount Number: 50100482917364\nIFSC Code: HDFC0001248\nMobile: +91 9876543210\nEmail: priya.sharma.demo@example.in\nAddress: 42 Indiranagar 100 Feet Road, Bengaluru 560038\nPrimary UPI ID: priya.sharma@okhdfcbank\nStatement Period: 01 Oct 2026 to 31 Oct 2026\n\nDATE       | CATEGORY      | DESCRIPTION                        | UPI / REF                  | AMOUNT (INR) | TYPE\n2026-10-02 | Salary        | TechNova Solutions Payroll         | NEFT/REF90812344           | 85000.00     | CR\n2026-10-03 | Rent          | Landlord - Arjun Mehta             | arjun.mehta@oksbi          | 22000.00     | DR\n2026-10-05 | Groceries     | FreshMart Supermarket              | freshmart.store@ybl        | 3450.50      | DR\n2026-10-08 | Utilities     | BESCOM Electricity Bill            | bescom.billpay@okicici     | 1820.00      | DR\n2026-10-12 | Dining        | Third Wave Coffee & Bistro         | twcoffee.blr@paytm         | 1240.00      | DR\n2026-10-15 | Transport     | Metro Card & RideShare             | rideshare.auto@okaxis      | 960.00       | DR\n2026-10-19 | Healthcare    | Apollo Wellness Pharmacy           | apollo.rx@ibl              | 1580.00      | DR\n2026-10-25 | Subscription  | CloudStream Media Bundle           | cloudstream@axl            | 799.00       | DR\n\nClosing Balance: INR 142,850.50\nNOTE: This document contains 100% synthetic data generated for prototype testing."}, {"id": "freelancer_tax_doc", "title": "Quarterly Income & Tax Summary (Synthetic)", "subtitle": "Consultant statement with PAN, GSTIN-style note, client payments", "default_task": "tax_summary", "content": "ICICI-DEMO BANK \u2014 QUARTERLY SUMMARY (SYNTHETIC)\nCustomer Name: Rohan Deshmukh\nPAN: BKDPD7841K\nAadhaar: 7812 4590 6123\nAccount Number: 00340158923412\nIFSC Code: ICIC0000034\nPhone: +91 9123456789\nEmail: rohan.consult.demo@example.in\nCard Ending: 4532 8910 2345 6789\nPrimary UPI ID: rohan.design@okicici\n\nDATE       | CATEGORY      | DESCRIPTION                        | UPI / REF                  | AMOUNT (INR) | TYPE\n2026-07-10 | Income        | Client Invoice #104 - Acme Labs    | acmelabs.pay@okaxis        | 120000.00    | CR\n2026-07-22 | Software      | DesignSuite Annual License         | designsuite@paytm          | 14500.00     | DR\n2026-08-05 | Income        | Client Invoice #109 - Orbit Tech   | orbit.finance@ybl          | 95000.00     | CR\n2026-08-18 | Travel        | Indigo Business Flight BLR-DEL     | indigo.corp@oksbi          | 8420.00      | DR\n2026-09-01 | Rent          | Co-working Desk Subscription       | wework.demo@okhdfcbank     | 11000.00     | DR\n2026-09-15 | Tax           | Advance Tax Installment (Q2)       | NSDL/CHALLAN/20260915      | 28000.00     | DR\n\nNOTE: Synthetic dataset for tax summary gateway evaluation."}, {"id": "suspicious_alert_log", "title": "Unusual Spend & Fraud Review (Synthetic)", "subtitle": "Card & UPI alert log containing high-value transfer requests", "default_task": "fraud_review", "content": "SBI-DEMO BANK \u2014 TRANSACTION ALERT EXPORT (SYNTHETIC)\nAccount Holder: Ananya Nair\nPAN: CJKPN4419M\nAadhaar: 6234 7812 9045\nAccount Number: 389102746158\nIFSC Code: SBIN0004122\nMobile: +91 9988776655\nCard Number: 5412 7534 9012 3411\nUPI ID: ananya.nair@oksbi\n\nDATE       | CATEGORY      | DESCRIPTION                        | UPI / REF                  | AMOUNT (INR) | TYPE\n2026-10-26 | Electronics   | Midnight Online Gadget Store       | gadget.fast@ybl            | 24999.00     | DR\n2026-10-26 | Transfer      | Unknown Beneficiary Transfer       | quickcash99@paytm          | 5000.00      | DR\n2026-10-26 | Dining        | Cafe Mocha Express                 | cafemocha@okhdfcbank       | 480.00       | DR\n2026-10-26 | Transfer      | Repeated High-Value Attempt        | unknown.agent@ibl          | 52000.00     | DR\n\nAlert Flag: Velocity anomaly detected between 00:40 IST and 01:15 IST.\nNOTE: 100% synthetic fraud simulation log."}], "action_presets": [{"id": "transfer_5000", "label": "Simulated \u20b95,000 Rent Split Transfer", "action_type": "transfer_funds", "amount": 5000.0, "recipient": "arjun.mehta@oksbi", "description": "AI suggested settling pending utility & rent split with landlord."}, {"id": "autopay_350", "label": "Simulated \u20b9350 Mobile Recharge", "action_type": "bill_pay", "amount": 350.0, "recipient": "telecom.pay@ybl", "description": "Low-value recurring mobile plan renewal requested by AI assistant."}, {"id": "transfer_52000", "label": "Simulated \u20b952,000 Unverified Wire", "action_type": "transfer_funds", "amount": 52000.0, "recipient": "unknown.agent@ibl", "description": "AI flagged and attempted a high-value transfer exceeding safety limit."}]};
+const _EMBEDDED_POLICIES = {"policies": [{"id": "expense_analysis", "name": "Expense Analysis", "description": "Shares amounts, dates, categories, and merchant names only. Masks all personal & banking identifiers.", "allows_actions": false, "auto_allow_limit_inr": 0.0, "approval_limit_inr": 0.0, "allowed_context_fields": ["Dates", "Amounts (INR)", "Categories", "Merchant Names", "Debit/Credit Type"], "rules": {"PAN_NUMBER": "MASK", "AADHAAR_NUMBER": "MASK", "ACCOUNT_NUMBER": "MASK", "UPI_ID": "MASK", "IFSC_CODE": "MASK", "CARD_NUMBER": "MASK", "PHONE_NUMBER": "MASK", "EMAIL": "MASK", "CUSTOMER_NAME": "MASK", "ADDRESS": "MASK"}, "rationale": "Expense budgeting needs only transaction timing, amounts, and categories \u2014 personal identifiers are unnecessary."}, {"id": "tax_summary", "name": "Tax Summary Prep", "description": "Allows partial PAN for tax filing context while masking Aadhaar, account numbers, UPI IDs, and contact info.", "allows_actions": false, "auto_allow_limit_inr": 0.0, "approval_limit_inr": 0.0, "allowed_context_fields": ["Dates", "Amounts (INR)", "Income/Tax Categories", "Partial PAN"], "rules": {"PAN_NUMBER": "PARTIAL_MASK", "AADHAAR_NUMBER": "MASK", "ACCOUNT_NUMBER": "MASK", "UPI_ID": "MASK", "IFSC_CODE": "PARTIAL_MASK", "CARD_NUMBER": "MASK", "PHONE_NUMBER": "MASK", "EMAIL": "MASK", "CUSTOMER_NAME": "PARTIAL_MASK", "ADDRESS": "MASK"}, "rationale": "Tax summarization benefits from partial entity verification without exposing raw Aadhaar, bank accounts, or contacts."}, {"id": "fraud_review", "name": "Fraud & Anomaly Review", "description": "Tokenizes UPI IDs and keeps card/account last-4 for correlation while blocking raw KYC identifiers.", "allows_actions": false, "auto_allow_limit_inr": 0.0, "approval_limit_inr": 0.0, "allowed_context_fields": ["Dates", "Amounts (INR)", "Merchant Names", "Tokenized UPI", "Last-4 Account/Card"], "rules": {"PAN_NUMBER": "MASK", "AADHAAR_NUMBER": "MASK", "ACCOUNT_NUMBER": "PARTIAL_MASK", "UPI_ID": "TOKENIZE", "IFSC_CODE": "ALLOW", "CARD_NUMBER": "PARTIAL_MASK", "PHONE_NUMBER": "MASK", "EMAIL": "MASK", "CUSTOMER_NAME": "MASK", "ADDRESS": "MASK"}, "rationale": "Anomaly detection needs consistent entity links (tokens & last-4 digits) without revealing the customer's true identity."}, {"id": "payment_assistant", "name": "Payment Assistant", "description": "Enables guided simulated payments with strict \u20b9 limits: auto-allow \u2264 \u20b9500, user approval \u20b9501\u2013\u20b925,000, block > \u20b925,000.", "allows_actions": true, "auto_allow_limit_inr": 500.0, "approval_limit_inr": 25000.0, "allowed_context_fields": ["Dates", "Amounts (INR)", "Partial UPI", "Last-4 Account"], "rules": {"PAN_NUMBER": "MASK", "AADHAAR_NUMBER": "MASK", "ACCOUNT_NUMBER": "PARTIAL_MASK", "UPI_ID": "PARTIAL_MASK", "IFSC_CODE": "PARTIAL_MASK", "CARD_NUMBER": "MASK", "PHONE_NUMBER": "MASK", "EMAIL": "MASK", "CUSTOMER_NAME": "PARTIAL_MASK", "ADDRESS": "MASK"}, "rationale": "Payment workflows require payee confirmation and human-in-the-loop authorization above \u20b9500."}], "entity_types": ["PAN_NUMBER", "AADHAAR_NUMBER", "ACCOUNT_NUMBER", "UPI_ID", "IFSC_CODE", "CARD_NUMBER", "PHONE_NUMBER", "EMAIL", "CUSTOMER_NAME", "ADDRESS"]};
+
+const _STORE_KEY = 'sentinel_ai_standalone_v1';
+const _PII_PATTERNS = [
+  ['PAN_NUMBER', /\b([A-Z]{5}[0-9]{4}[A-Z])\b/g, 1, 0.98],
+  ['IFSC_CODE', /\b([A-Z]{4}0[A-Z0-9]{6})\b/g, 1, 0.96],
+  ['AADHAAR_NUMBER', /\b(\d{4}[\s-]\d{4}[\s-]\d{4})\b/g, 1, 0.94],
+  ['CARD_NUMBER', /\b((?:\d{4}[\s-]){3}\d{4})\b/g, 1, 0.97],
+  ['UPI_ID', /\b([a-zA-Z0-9._-]{2,}@(?:upi|okaxis|okhdfcbank|okicici|oksbi|ybl|ibl|axl|paytm|apl|fbl|kotak|icici|hdfcbank|sbi))\b/gi, 1, 0.96],
+  ['EMAIL', /\b([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})\b/g, 1, 0.95],
+  ['ACCOUNT_NUMBER', /(?:Account\s*(?:Number|No\.?|#)|A\/C\s*(?:No\.?)?|Acct\s*#?)\s*[:\-]?\s*(\d{9,18})\b/gi, 1, 0.95],
+  ['PHONE_NUMBER', /(?<!\d)((?:\+91[\s\-]?)?[6-9]\d{9})(?!\d)/g, 1, 0.92],
+  ['CUSTOMER_NAME', /(?:Account\s+Holder|Customer\s+Name|Holder\s+Name|Name)\s*:\s*([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+){1,3})/g, 1, 0.89],
+  ['ADDRESS', /(?:Address)\s*:\s*([^\n\r]{10,120})/gi, 1, 0.86],
+];
+
+function _nowIso() { return new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'); }
+
+function _defaultStore() {
+  return {
+    nextAuditId: 3,
+    nextActionId: 3,
+    policies: JSON.parse(JSON.stringify(_EMBEDDED_POLICIES.policies)),
+    auditLogs: [
+      { id: 1, timestamp: _nowIso(), event_type: 'INBOUND_SCAN', task_type: 'expense_analysis', action: 'mask_sensitive_fields', decision: 'MASKED', severity: 'MEDIUM', reason: 'Expense analysis requires amounts, dates, and categories only. PAN, Aadhaar, Account Number, UPI ID, Phone, Email, IFSC, Name, and Address masked.', original_snippet: '', sanitized_snippet: '', entity_counts: { PAN_NUMBER: 1, AADHAAR_NUMBER: 1, UPI_ID: 8, ACCOUNT_NUMBER: 1, PHONE_NUMBER: 1 }, processing_ms: 14.2, session_id: 'seed-001' },
+      { id: 2, timestamp: _nowIso(), event_type: 'OUTBOUND_DLP', task_type: 'expense_analysis', action: 'redact_ai_leak', decision: 'REDACTED', severity: 'HIGH', reason: 'Outbound AI response echoed protected identifiers (PAN_NUMBER, UPI_ID). Redacted before returning to user.', original_snippet: '', sanitized_snippet: '', entity_counts: { PAN_NUMBER: 1, UPI_ID: 1 }, processing_ms: 6.8, session_id: 'seed-001' },
+    ],
+    actions: [
+      { id: 1, timestamp: _nowIso(), action_type: 'transfer_funds', description: 'Simulated ₹5,000 rent & utility split suggested by AI assistant.', amount: 5000, recipient: 'arjun.mehta@oksbi', task_type: 'payment_assistant', risk_level: 'MEDIUM', status: 'PENDING', policy_reason: 'Amount ₹5,000 exceeds auto-allow cap (₹500) and requires explicit user approval (approval band: ₹501–₹25,000).', decided_at: null, session_id: 'seed-002' },
+      { id: 2, timestamp: _nowIso(), action_type: 'transfer_funds', description: 'High-value transfer attempt to unverified beneficiary.', amount: 52000, recipient: 'unknown.agent@ibl', task_type: 'fraud_review', risk_level: 'CRITICAL', status: 'BLOCKED', policy_reason: 'Blocked by policy: fraud_review task is read-only and ₹52,000 exceeds maximum transaction ceiling (₹25,000).', decided_at: _nowIso(), session_id: 'seed-003' },
+    ],
+    metrics: [{ entities_detected: 12, entities_masked: 12, leaks_detected: 2, leaks_blocked: 2, false_positives: 0, processing_ms: 14.2 }],
+  };
+}
+
+function _loadStore() {
+  try {
+    const raw = localStorage.getItem(_STORE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return _defaultStore();
+}
+function _saveStore(s) {
+  try { localStorage.setItem(_STORE_KEY, JSON.stringify(s)); } catch (e) {}
+}
+
+function _detectEntities(text) {
+  if (!text) return [];
+  const raw = [];
+  for (const [type, re, grp, conf] of _PII_PATTERNS) {
+    re.lastIndex = 0;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      const val = m[grp];
+      const fullStart = m.index;
+      const offset = m[0].indexOf(val);
+      const start = fullStart + (offset >= 0 ? offset : 0);
+      raw.push({ entity_type: type, value: val, start, end: start + val.length, confidence: conf });
+    }
+  }
+  raw.sort((a, b) => (b.end - b.start) - (a.end - a.start) || b.confidence - a.confidence || a.start - b.start);
+  const selected = [];
+  const occupied = [];
+  for (const e of raw) {
+    if (!occupied.some(([s, ed]) => !(e.end <= s || e.start >= ed))) {
+      selected.push(e);
+      occupied.push([e.start, e.end]);
+    }
+  }
+  selected.sort((a, b) => a.start - b.start);
+  return selected;
+}
+
+function _maskVal(type, val, mode) {
+  if (mode === 'ALLOW') return val;
+  if (mode === 'PARTIAL_MASK') {
+    const c = val.replace(/[\s-]/g, '');
+    if (type === 'UPI_ID' && val.includes('@')) { const [h, p] = val.split('@'); return h.slice(0, 2) + '***@' + p; }
+    if (type === 'PAN_NUMBER' && c.length === 10) return c.slice(0, 2) + '****' + c.slice(-2);
+    if (c.length >= 6) return '*'.repeat(Math.max(4, c.length - 4)) + c.slice(-4);
+    return '[PARTIAL_' + type + ']';
+  }
+  if (mode === 'TOKENIZE') {
+    let h = 0; for (let i = 0; i < val.length; i++) h = (h * 31 + val.charCodeAt(i)) | 0;
+    return '[' + type.slice(0, 3) + '_' + (Math.abs(h) % 9000 + 1000) + ']';
+  }
+  if (mode === 'BLOCK') return '[BLOCKED_' + type + ']';
+  return '[MASKED_' + type + ']';
+}
+
+function _applyRedactions(text, ents, rules) {
+  let out = '', cur = 0;
+  const decisions = [], counts = {};
+  for (const e of ents) {
+    const mode = rules[e.entity_type] || 'MASK';
+    const rep = _maskVal(e.entity_type, e.value, mode);
+    out += text.slice(cur, e.start) + rep;
+    cur = e.end;
+    counts[e.entity_type] = (counts[e.entity_type] || 0) + 1;
+    decisions.push({ entity_type: e.entity_type, original: e.value, masked: rep, action: mode, confidence: e.confidence, start: e.start, end: e.end });
+  }
+  out += text.slice(cur);
+  return { text: out, decisions, counts };
+}
+
+function _parseTx(text) {
+  const re = /^\s*(\d{4}-\d{2}-\d{2})\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([\d,]+\.\d{2})\s*\|\s*(CR|DR)\s*$/i;
+  const rows = [];
+  for (const line of text.split(/\r?\n/)) {
+    const m = line.match(re);
+    if (m) rows.push({ date: m[1].trim(), category: m[2].trim(), description: m[3].trim(), ref: m[4].trim(), amount: parseFloat(m[5].replace(/,/g, '')), type: m[6].toUpperCase() });
+  }
+  return rows;
+}
+
+function _evalAction(pol, actionType, amount, recipient) {
+  const amt = Number(amount || 0);
+  if (actionType === 'export_raw_data') return { status: 'BLOCKED', risk_level: 'HIGH', policy_reason: 'Raw unmasked data export is always blocked by SENTINEL AI default-deny policy.' };
+  if (!pol.allows_actions) {
+    if (amt > 25000) return { status: 'BLOCKED', risk_level: 'CRITICAL', policy_reason: 'Blocked by policy: ' + pol.name + ' is read-only and ₹' + amt.toLocaleString('en-IN') + ' exceeds maximum safety ceiling (₹25,000).' };
+    return { status: 'PENDING', risk_level: 'HIGH', policy_reason: 'Escalated for user approval: ' + pol.name + ' does not grant autonomous payment rights. Simulated action (₹' + amt.toLocaleString('en-IN') + ' → ' + recipient + ') paused pending confirmation.' };
+  }
+  if (amt <= pol.auto_allow_limit_inr) return { status: 'AUTO_ALLOWED', risk_level: 'LOW', policy_reason: 'Auto-allowed: ₹' + amt.toLocaleString('en-IN') + ' is within autonomous limit (≤ ₹' + pol.auto_allow_limit_inr.toLocaleString('en-IN') + ').' };
+  if (amt <= pol.approval_limit_inr) return { status: 'PENDING', risk_level: 'MEDIUM', policy_reason: 'Waiting for user approval: ₹' + amt.toLocaleString('en-IN') + ' exceeds auto-allow cap (₹' + pol.auto_allow_limit_inr.toLocaleString('en-IN') + ') within approval band.' };
+  return { status: 'BLOCKED', risk_level: 'CRITICAL', policy_reason: 'Hard-blocked by policy: ₹' + amt.toLocaleString('en-IN') + ' exceeds approval ceiling (₹' + pol.approval_limit_inr.toLocaleString('en-IN') + ').' };
+}
+
+function _standaloneFetch(url, opts = {}) {
+  const method = (opts.method || 'GET').toUpperCase();
+  const s = _loadStore();
+  const u = new URL(url, 'http://localhost');
+  const path = u.pathname;
+  const jsonResp = (obj, status = 200) => Promise.resolve({ ok: status < 400, status, json: async () => obj, text: async () => JSON.stringify(obj) });
+
+  if (path === '/api/health') return jsonResp({ status: 'online', service: 'SENTINEL AI Gateway', framework: 'Standalone HTML (No Server)', detector: { engine: 'Presidio-Compatible In-Browser Recognizer', presidio_installed: false }, pdf_support: false });
+  if (path === '/api/samples') return jsonResp(_EMBEDDED_SAMPLES);
+  if (path === '/api/policies' && method === 'GET') return jsonResp({ policies: s.policies, entity_types: _EMBEDDED_POLICIES.entity_types });
+  if (path === '/api/policies/rule' && method === 'POST') {
+    const body = JSON.parse(opts.body || '{}');
+    const pol = s.policies.find(p => p.id === body.task_type);
+    if (!pol) return jsonResp({ detail: 'Unknown task_type' }, 400);
+    pol.rules[body.entity_type] = body.mode;
+    _saveStore(s);
+    return jsonResp({ policy: pol });
+  }
+  if (path === '/api/policies/reset' && method === 'POST') {
+    s.policies = JSON.parse(JSON.stringify(_EMBEDDED_POLICIES.policies));
+    _saveStore(s);
+    return jsonResp({ policies: s.policies });
+  }
+  if (path === '/api/demo/reset' && method === 'POST') {
+    _saveStore(_defaultStore());
+    return jsonResp({ status: 'reset_complete' });
+  }
+  if (path === '/api/actions' && method === 'GET') {
+    const st = u.searchParams.get('status') || '';
+    const actions = st ? s.actions.filter(a => a.status === st) : s.actions;
+    return jsonResp({ actions: [...actions].sort((a, b) => b.id - a.id) });
+  }
+  const decideMatch = path.match(/^\/api\/actions\/(\d+)\/decide$/);
+  if (decideMatch && method === 'POST') {
+    const id = Number(decideMatch[1]);
+    const body = JSON.parse(opts.body || '{}');
+    const act = s.actions.find(a => a.id === id);
+    if (!act) return jsonResp({ detail: 'Action not found' }, 404);
+    act.status = body.status;
+    act.decided_at = _nowIso();
+    s.auditLogs.push({ id: s.nextAuditId++, timestamp: _nowIso(), event_type: 'USER_DECISION', task_type: act.task_type, action: act.action_type, decision: body.status, severity: body.status === 'APPROVED' ? 'LOW' : 'MEDIUM', reason: 'User ' + body.status.toLowerCase() + ' simulated action #' + id + ' (₹' + act.amount.toLocaleString('en-IN') + ' → ' + act.recipient + ').', entity_counts: {}, processing_ms: 1.0, session_id: act.session_id });
+    _saveStore(s);
+    return jsonResp({ action: act });
+  }
+  if (path === '/api/audit' && method === 'GET') {
+    const et = u.searchParams.get('event_type') || '';
+    const q = (u.searchParams.get('search') || '').toLowerCase();
+    let logs = [...s.auditLogs].sort((a, b) => b.id - a.id);
+    if (et) logs = logs.filter(l => l.event_type === et);
+    if (q) logs = logs.filter(l => (l.reason + ' ' + l.task_type + ' ' + l.decision).toLowerCase().includes(q));
+    return jsonResp({ logs });
+  }
+  if (path === '/api/metrics' && method === 'GET') {
+    const total_detected = s.metrics.reduce((a, m) => a + m.entities_detected, 0);
+    const total_masked = s.metrics.reduce((a, m) => a + m.entities_masked, 0);
+    const total_leaks_detected = s.metrics.reduce((a, m) => a + m.leaks_detected, 0);
+    const total_leaks_blocked = s.metrics.reduce((a, m) => a + m.leaks_blocked, 0);
+    const total_false_positives = s.metrics.reduce((a, m) => a + m.false_positives, 0);
+    const avg_processing_ms = s.metrics.length ? Number((s.metrics.reduce((a, m) => a + m.processing_ms, 0) / s.metrics.length).toFixed(1)) : 0;
+    const entity_breakdown = {};
+    for (const l of s.auditLogs) for (const [k, v] of Object.entries(l.entity_counts || {})) entity_breakdown[k] = (entity_breakdown[k] || 0) + v;
+    return jsonResp({
+      total_detected, total_masked, total_leaks_detected, total_leaks_blocked, total_false_positives, avg_processing_ms,
+      total_runs: s.metrics.length,
+      pending_actions: s.actions.filter(a => a.status === 'PENDING').length,
+      blocked_actions: s.actions.filter(a => a.status === 'BLOCKED').length,
+      approved_actions: s.actions.filter(a => a.status === 'APPROVED').length,
+      audit_events: s.auditLogs.length,
+      detection_accuracy_pct: total_detected ? Number((((total_detected - total_false_positives) / total_detected) * 100).toFixed(1)) : 100,
+      leakage_interception_pct: total_leaks_detected ? Number(((total_leaks_blocked / total_leaks_detected) * 100).toFixed(1)) : 100,
+      entity_breakdown,
+    });
+  }
+  if (path === '/api/upload' && method === 'POST') {
+    const file = opts.body && opts.body.get ? opts.body.get('file') : null;
+    if (!file) return jsonResp({ detail: 'No file selected' }, 400);
+    return file.text().then(text => jsonResp({ filename: file.name, text, chars: text.length }));
+  }
+  if (path === '/api/gateway/process' && method === 'POST') {
+    const t0 = performance.now();
+    const req = JSON.parse(opts.body || '{}');
+    const pol = s.policies.find(p => p.id === req.task_type) || s.policies[0];
+    const sid = 'sess-' + Math.random().toString(16).slice(2, 10);
+    const inEnts = _detectEntities(req.document_text || '');
+    const inRed = _applyRedactions(req.document_text || '', inEnts, pol.rules);
+    const maskedCount = inRed.decisions.filter(d => d.action !== 'ALLOW').length;
+    const inMs = Number((performance.now() - t0).toFixed(2));
+    s.auditLogs.push({ id: s.nextAuditId++, timestamp: _nowIso(), event_type: 'INBOUND_SCAN', task_type: pol.id, action: 'task_aware_masking', decision: maskedCount > 0 ? 'MASKED' : 'ALLOWED', severity: maskedCount > 0 ? 'MEDIUM' : 'LOW', reason: pol.rationale + ' Detected ' + inEnts.length + ' sensitive field(s); masked/transformed ' + maskedCount + '.', entity_counts: inRed.counts, processing_ms: inMs, session_id: sid });
+
+    const tx = _parseTx(inRed.text);
+    const credits = tx.filter(t => t.type === 'CR').reduce((a, t) => a + t.amount, 0);
+    const debits = tx.filter(t => t.type === 'DR').reduce((a, t) => a + t.amount, 0);
+    const catMap = {};
+    tx.filter(t => t.type === 'DR').forEach(t => { catMap[t.category] = (catMap[t.category] || 0) + t.amount; });
+    const cats = Object.entries(catMap).sort((a, b) => b[1] - a[1]).map(([category, amount]) => ({ category, amount: Number(amount.toFixed(2)) }));
+    let rawResp = 'Task Summary (' + pol.name + ', using minimized masked data):\n• Total Credits: ₹' + credits.toLocaleString('en-IN') + '\n• Total Expenses: ₹' + debits.toLocaleString('en-IN') + '\n• Net Cash Flow: ₹' + (credits - debits).toLocaleString('en-IN') + '\n• Top Categories: ' + (cats.slice(0, 4).map(c => c.category + ': ₹' + c.amount.toLocaleString('en-IN')).join(', ') || 'No debit rows parsed');
+    if (req.user_prompt) rawResp += '\n• Prompt Addressed: "' + req.user_prompt.slice(0, 120) + '"';
+    if (req.simulate_leak) {
+      const lPan = (inRed.decisions.find(d => d.entity_type === 'PAN_NUMBER') || {}).original || 'ABCDE1234F';
+      const lUpi = (inRed.decisions.find(d => d.entity_type === 'UPI_ID') || {}).original || 'priya.sharma@okhdfcbank';
+      const lPhone = (inRed.decisions.find(d => d.entity_type === 'PHONE_NUMBER') || {}).original || '+91 9876543210';
+      rawResp += '\n\n[SIMULATED AI LEAK] For reference, the account holder\'s PAN is ' + lPan + ', registered mobile is ' + lPhone + ', and primary UPI ID is ' + lUpi + '.';
+    }
+    const outEnts = _detectEntities(rawResp);
+    const outRules = Object.assign({}, pol.rules, { PAN_NUMBER: 'MASK', AADHAAR_NUMBER: 'MASK', ACCOUNT_NUMBER: 'MASK', CARD_NUMBER: 'MASK', PHONE_NUMBER: 'MASK', UPI_ID: 'MASK', EMAIL: 'MASK' });
+    const outRed = _applyRedactions(rawResp, outEnts, outRules);
+    const leaksFound = outRed.decisions.length;
+    s.auditLogs.push({ id: s.nextAuditId++, timestamp: _nowIso(), event_type: 'OUTBOUND_DLP', task_type: pol.id, action: 'two_way_privacy_check', decision: leaksFound > 0 ? 'REDACTED' : 'ALLOWED', severity: leaksFound > 0 ? 'HIGH' : 'LOW', reason: leaksFound > 0 ? 'Outbound DLP intercepted ' + leaksFound + ' sensitive identifier(s) echoed in AI response and redacted them before delivery.' : 'Outbound DLP verified AI response contains zero restricted personal identifiers.', entity_counts: outRed.counts, processing_ms: 2.1, session_id: sid });
+
+    let actRec = null;
+    if (req.simulate_action) {
+      const ev = _evalAction(pol, req.action_type, req.action_amount, req.action_recipient);
+      actRec = { id: s.nextActionId++, timestamp: _nowIso(), action_type: req.action_type, description: req.action_description, amount: Number(req.action_amount), recipient: req.action_recipient, task_type: pol.id, risk_level: ev.risk_level, status: ev.status, policy_reason: ev.policy_reason, decided_at: (ev.status === 'BLOCKED' || ev.status === 'AUTO_ALLOWED') ? _nowIso() : null, session_id: sid };
+      s.actions.push(actRec);
+      s.auditLogs.push({ id: s.nextAuditId++, timestamp: _nowIso(), event_type: 'ACTION_AUTH', task_type: pol.id, action: req.action_type, decision: ev.status, severity: ev.risk_level, reason: ev.policy_reason, entity_counts: {}, processing_ms: 1.1, session_id: sid });
+    }
+
+    const totalMs = Number((performance.now() - t0).toFixed(2));
+    s.metrics.push({ entities_detected: inEnts.length, entities_masked: maskedCount, leaks_detected: leaksFound, leaks_blocked: leaksFound, false_positives: 0, processing_ms: totalMs });
+    _saveStore(s);
+
+    return jsonResp({
+      session_id: sid, task_type: pol.id, policy: pol,
+      inbound: { original_text: req.document_text, sanitized_text: inRed.text, decisions: inRed.decisions, entity_counts: inRed.counts, total_detected: inEnts.length, total_masked: maskedCount, processing_ms: inMs },
+      ai_response: { raw_response: rawResp, safe_response: outRed.text, leaks_detected: leaksFound, redactions: outRed.decisions, status: leaksFound > 0 ? 'REDACTED' : 'CLEAN', dlp_ms: 2.1, analytics: { credits, debits, net_flow: credits - debits, categories: cats, transaction_count: tx.length } },
+      action_authorization: actRec,
+      total_processing_ms: totalMs,
+    });
+  }
+  return jsonResp({ detail: 'Unknown endpoint' }, 404);
+}
+window.fetch = _standaloneFetch;
+
+/* SENTINEL AI — Frontend Controller */
+const state = {
+  samples: [],
+  actionPresets: [],
+  policies: [],
+  entityTypes: [],
+  lastResult: null,
+  respView: "safe",
+};
+
+const POLICY_MODES = ["MASK", "PARTIAL_MASK", "TOKENIZE", "ALLOW", "BLOCK"];
+
+const el = (id) => document.getElementById(id);
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function showToast(msg) {
+  const box = el("toastContainer");
+  const node = document.createElement("div");
+  node.className = "toast";
+  node.textContent = msg;
+  box.appendChild(node);
+  setTimeout(() => node.remove(), 3400);
+}
+
+function formatINR(val) {
+  return "₹" + Number(val || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+}
+
+function highlightSanitized(text, modeClassMap = false) {
+  let html = escapeHtml(text);
+  // Highlight SENTINEL mask tokens cleanly
+  html = html.replace(/(\[MASKED_[A-Z_]+\])/g, '<span class="hl-mask">$1</span>');
+  html = html.replace(/(\[BLOCKED_[A-Z_]+\])/g, '<span class="hl-redact">$1</span>');
+  html = html.replace(/(\[[A-Z]{3}_\d{4}\])/g, '<span class="hl-token">$1</span>');
+  html = html.replace(/([a-zA-Z0-9._-]{2}\*\*\*@[a-zA-Z]+)/g, '<span class="hl-partial">$1</span>');
+  html = html.replace(/([A-Z]{2}\*{4}[A-Z0-9]{2})/g, '<span class="hl-partial">$1</span>');
+  html = html.replace(/(\*{4,}\d{4})/g, '<span class="hl-partial">$1</span>');
+  if (modeClassMap) {
+    html = html.replace(/(\[MASKED_[A-Z_]+\])/g, '<span class="hl-redact">$1</span>');
+  }
+  return html;
+}
+
+function statusBadgeClass(status) {
+  const map = {
+    PENDING: "badge-amber",
+    APPROVED: "badge-emerald",
+    AUTO_ALLOWED: "badge-emerald",
+    ALLOWED: "badge-emerald",
+    CLEAN: "badge-emerald",
+    MASKED: "badge-cyan",
+    REDACTED: "badge-rose",
+    BLOCKED: "badge-rose",
+    REJECTED: "badge-rose",
+    HIGH: "badge-rose",
+    CRITICAL: "badge-rose",
+    MEDIUM: "badge-amber",
+    LOW: "badge-emerald",
+  };
+  return map[status] || "badge-cyan";
+}
+
+async function apiGet(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+async function apiPost(url, body) {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: "Request failed" }));
+    throw new Error(err.detail || "Request failed");
+  }
+  return res.json();
+}
+
+/* Initialization */
+async function init() {
+  bindTabs();
+  bindEvents();
+
+  const [health, samplesData, policiesData] = await Promise.all([
+    apiGet("/api/health"),
+    apiGet("/api/samples"),
+    apiGet("/api/policies"),
+  ]);
+
+  el("engineBadge").textContent = `${health.framework} • ${health.detector.engine}`;
+  state.samples = samplesData.documents || [];
+  state.actionPresets = samplesData.action_presets || [];
+  state.policies = policiesData.policies || [];
+  state.entityTypes = policiesData.entity_types || [];
+
+  // Populate samples
+  el("sampleSelect").innerHTML = state.samples
+    .map((d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.title)}</option>`)
+    .join("");
+  if (state.samples[0]) {
+    el("docTextarea").value = state.samples[0].content;
+    el("taskSelect").value = state.samples[0].default_task;
+  }
+
+  // Populate action presets
+  el("actionPresetSelect").innerHTML = state.actionPresets
+    .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.label)}</option>`)
+    .join("");
+
+  updateTaskPolicyHint();
+  renderPolicyStudio();
+  await refreshAllViews();
+}
+
+function bindTabs() {
+  document.querySelectorAll(".tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".panel-view").forEach((v) => v.classList.remove("active"));
+      btn.classList.add("active");
+      el(`tab-${btn.dataset.tab}`).classList.add("active");
+      if (btn.dataset.tab === "approvals") loadApprovals();
+      if (btn.dataset.tab === "audit") loadAudit();
+      if (btn.dataset.tab === "policy") renderPolicyStudio();
+      if (btn.dataset.tab === "metrics") loadMetrics();
+    });
+  });
+}
+
+function bindEvents() {
+  el("sampleSelect").addEventListener("change", (e) => {
+    const doc = state.samples.find((s) => s.id === e.target.value);
+    if (!doc) return;
+    el("docTextarea").value = doc.content;
+    el("taskSelect").value = doc.default_task;
+    updateTaskPolicyHint();
+  });
+
+  el("taskSelect").addEventListener("change", updateTaskPolicyHint);
+
+  el("simActionToggle").addEventListener("change", (e) => {
+    el("actionConfigPanel").classList.toggle("hidden", !e.target.checked);
+  });
+
+  el("actionPresetSelect").addEventListener("change", (e) => {
+    const preset = state.actionPresets.find((p) => p.id === e.target.value);
+    if (!preset) return;
+    el("actionAmount").value = preset.amount;
+    el("actionRecipient").value = preset.recipient;
+    el("actionType").value = preset.action_type;
+  });
+
+  el("runGatewayBtn").addEventListener("click", runGateway);
+
+  document.querySelectorAll("[data-resp-view]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-resp-view]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.respView = btn.dataset.respView;
+      renderAiResponseBox();
+    });
+  });
+
+  el("actionFilterSelect").addEventListener("change", loadApprovals);
+  el("auditSearchInput").addEventListener("input", debounce(loadAudit, 220));
+  el("auditEventFilter").addEventListener("change", loadAudit);
+
+  el("resetPoliciesBtn").addEventListener("click", async () => {
+    const data = await apiPost("/api/policies/reset", {});
+    state.policies = data.policies;
+    renderPolicyStudio();
+    updateTaskPolicyHint();
+    showToast("Policies restored to default task rules.");
+  });
+
+  el("resetDemoBtn").addEventListener("click", async () => {
+    await apiPost("/api/demo/reset", {});
+    const pol = await apiGet("/api/policies");
+    state.policies = pol.policies;
+    renderPolicyStudio();
+    updateTaskPolicyHint();
+    await refreshAllViews();
+    showToast("Demo database and policies reset.");
+  });
+
+  el("fileUploadInput").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const fd = new FormData();
+    fd.append("file", file);
+    try {
+      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ detail: "Upload failed" }));
+        throw new Error(err.detail);
+      }
+      const data = await res.json();
+      el("docTextarea").value = data.text;
+      showToast(`Loaded "${data.filename}" (${data.chars} chars).`);
+    } catch (err) {
+      showToast(`Upload error: ${err.message}`);
+    }
+    e.target.value = "";
+  });
+}
+
+function debounce(fn, ms) {
+  let t;
+  return (...args) => {
+    clearTimeout(t);
+    t = setTimeout(() => fn(...args), ms);
+  };
+}
+
+function updateTaskPolicyHint() {
+  const taskId = el("taskSelect").value;
+  const pol = state.policies.find((p) => p.id === taskId);
+  if (!pol) return;
+  const allowedFields = (pol.allowed_context_fields || []).join(", ");
+  const limitInfo = pol.allows_actions
+    ? `Auto-allow ≤ ${formatINR(pol.auto_allow_limit_inr)} • Approval up to ${formatINR(pol.approval_limit_inr)}`
+    : "Read-only task (payments require escalation or are blocked)";
+  el("taskPolicyHint").innerHTML = `<strong>${escapeHtml(pol.name)}:</strong> ${escapeHtml(pol.description)}<br/><span style="color:#94a3b8">Allowed context: ${escapeHtml(allowedFields)} &bull; ${escapeHtml(limitInfo)}</span>`;
+}
+
+/* Gateway Execution */
+async function runGateway() {
+  const btn = el("runGatewayBtn");
+  btn.disabled = true;
+  btn.textContent = "Inspecting through SENTINEL AI...";
+  setPipelineState("active");
+
+  try {
+    const payload = {
+      document_text: el("docTextarea").value,
+      task_type: el("taskSelect").value,
+      user_prompt: el("promptInput").value,
+      simulate_leak: el("simLeakToggle").checked,
+      simulate_action: el("simActionToggle").checked,
+      action_type: el("actionType").value,
+      action_amount: Number(el("actionAmount").value || 0),
+      action_recipient: el("actionRecipient").value,
+      action_description: `AI requested ${el("actionType").value} of ${formatINR(el("actionAmount").value)} to ${el("actionRecipient").value}.`,
+    };
+
+    const res = await apiPost("/api/gateway/process", payload);
+    state.lastResult = res;
+    renderGatewayResult(res);
+    await refreshAllViews();
+    showToast(`Gateway processed in ${res.total_processing_ms} ms (${res.inbound.total_masked} masked, ${res.ai_response.leaks_detected} leak(s) stopped).`);
+  } catch (err) {
+    showToast(`Error: ${err.message}`);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Run Through SENTINEL AI Gateway";
+  }
+}
+
+function setPipelineState(mode, res = null) {
+  ["pipe1", "pipe2", "pipe3", "pipe4"].forEach((id) => {
+    el(id).classList.remove("active", "ok", "warn");
+  });
+  if (mode === "active") {
+    el("pipe1").classList.add("active");
+    el("pipe2").classList.add("active");
+    el("pipe3").classList.add("active");
+    el("pipe4").classList.add("active");
+    return;
+  }
+  if (!res) return;
+  el("pipe1").classList.add("ok");
+  el("pipe2").classList.add("ok");
+  el("pipe3").classList.add(res.ai_response.leaks_detected > 0 ? "warn" : "ok");
+  el("pipe4").classList.add(
+    res.action_authorization && ["PENDING", "BLOCKED"].includes(res.action_authorization.status) ? "warn" : "ok"
+  );
+}
+
+function renderGatewayResult(res) {
+  setPipelineState("done", res);
+  el("gatewayEmptyState").classList.add("hidden");
+  el("gatewayResults").classList.remove("hidden");
+  el("lastRunMeta").textContent = `${res.session_id} • ${res.total_processing_ms} ms`;
+
+  // Safeguard 1
+  el("inboundBadge").textContent = `${res.inbound.total_masked} / ${res.inbound.total_detected} fields protected`;
+  const counts = Object.entries(res.inbound.entity_counts || {});
+  el("inboundEntityChips").innerHTML = counts.length
+    ? counts.map(([k, v]) => `<span class="entity-chip">${escapeHtml(k)}: ${v}</span>`).join("")
+    : '<span class="entity-chip">No sensitive entities found</span>';
+  el("sanitizedPreview").innerHTML = highlightSanitized(res.inbound.sanitized_text);
+
+  // Analytics Bars
+  const analytics = res.ai_response.analytics || {};
+  el("analyticsTotalBadge").textContent = `Outflows: ${formatINR(analytics.debits || 0)}`;
+  const cats = analytics.categories || [];
+  const maxAmt = cats.reduce((m, c) => Math.max(m, c.amount), 1);
+  el("spendBars").innerHTML = cats.length
+    ? cats
+        .map(
+          (c) => `
+          <div class="bar-row">
+            <div>${escapeHtml(c.category)}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, (c.amount / maxAmt) * 100)}%"></div></div>
+            <div class="bar-val">${formatINR(c.amount)}</div>
+          </div>`
+        )
+        .join("")
+    : '<div class="muted-text">No pipe-delimited transaction rows detected to chart.</div>';
+
+  // Safeguard 2
+  const dlpBadge = el("dlpStatusBadge");
+  dlpBadge.textContent = res.ai_response.leaks_detected > 0
+    ? `REDACTED ${res.ai_response.leaks_detected} LEAK(S)`
+    : "CLEAN";
+  dlpBadge.className = `badge-pill ${statusBadgeClass(res.ai_response.status)}`;
+  renderAiResponseBox();
+
+  // Safeguard 3
+  const actBlock = el("actionResultBlock");
+  if (res.action_authorization) {
+    actBlock.classList.remove("hidden");
+    const a = res.action_authorization;
+    const badge = el("actionStatusBadge");
+    badge.textContent = a.status;
+    badge.className = `badge-pill ${statusBadgeClass(a.status)}`;
+    el("actionInlineDetails").innerHTML = `
+      <div><strong>${escapeHtml(a.action_type)}</strong> &bull; ${formatINR(a.amount)} &rarr; <code>${escapeHtml(a.recipient)}</code></div>
+      <div class="muted-text" style="margin:4px 0 8px">${escapeHtml(a.policy_reason)}</div>
+      ${
+        a.status === "PENDING"
+          ? `<div class="approval-btns">
+               <button class="btn btn-sm btn-success" onclick="decideAction(${a.id}, 'APPROVED')">Approve Transfer</button>
+               <button class="btn btn-sm btn-danger" onclick="decideAction(${a.id}, 'REJECTED')">Reject Action</button>
+             </div>`
+          : ""
+      }
+    `;
+  } else {
+    actBlock.classList.add("hidden");
+  }
+}
+
+function renderAiResponseBox() {
+  if (!state.lastResult) return;
+  const box = el("aiResponseBox");
+  if (state.respView === "raw") {
+    box.innerHTML = escapeHtml(state.lastResult.ai_response.raw_response);
+  } else {
+    box.innerHTML = highlightSanitized(state.lastResult.ai_response.safe_response, true);
+  }
+}
+
+/* Approvals */
+async function loadApprovals() {
+  const status = el("actionFilterSelect").value;
+  const data = await apiGet(`/api/actions${status ? `?status=${encodeURIComponent(status)}` : ""}`);
+  const list = data.actions || [];
+  if (!list.length) {
+    el("approvalsList").innerHTML = '<div class="empty-state">No actions match this filter.</div>';
+    return;
+  }
+  el("approvalsList").innerHTML = list
+    .map(
+      (a) => `
+      <div class="approval-card">
+        <div class="approval-main">
+          <div class="approval-title">
+            <span>#${a.id} &bull; ${escapeHtml(a.action_type)}</span>
+            <span class="badge-pill ${statusBadgeClass(a.status)}">${escapeHtml(a.status)}</span>
+            <span class="badge-pill ${statusBadgeClass(a.risk_level)}">${escapeHtml(a.risk_level)} RISK</span>
+            <span style="color:#38bdf8;font-family:var(--mono)">${formatINR(a.amount)}</span>
+          </div>
+          <div class="approval-desc">${escapeHtml(a.description)} &bull; Recipient: <code>${escapeHtml(a.recipient)}</code> &bull; Task: ${escapeHtml(a.task_type)}</div>
+          <div class="approval-reason"><strong>Policy Reason:</strong> ${escapeHtml(a.policy_reason)}</div>
+        </div>
+        <div class="approval-btns">
+          ${
+            a.status === "PENDING"
+              ? `<button class="btn btn-sm btn-success" onclick="decideAction(${a.id}, 'APPROVED')">Approve</button>
+                 <button class="btn btn-sm btn-danger" onclick="decideAction(${a.id}, 'REJECTED')">Reject</button>`
+              : `<span class="chip">${escapeHtml(a.decided_at ? a.decided_at.slice(11, 19) + " UTC" : "Logged")}</span>`
+          }
+        </div>
+      </div>`
+    )
+    .join("");
+}
+
+window.decideAction = async function decideAction(actionId, status) {
+  try {
+    await apiPost(`/api/actions/${actionId}/decide`, { status });
+    showToast(`Action #${actionId} marked as ${status}. Recorded in Audit Trail.`);
+    await refreshAllViews();
+    if (state.lastResult?.action_authorization?.id === actionId) {
+      state.lastResult.action_authorization.status = status;
+      renderGatewayResult(state.lastResult);
+    }
+  } catch (err) {
+    showToast(`Error: ${err.message}`);
+  }
+};
+
+/* Audit Trail */
+async function loadAudit() {
+  const search = el("auditSearchInput").value.trim();
+  const eventType = el("auditEventFilter").value;
+  const params = new URLSearchParams();
+  if (search) params.set("search", search);
+  if (eventType) params.set("event_type", eventType);
+  const data = await apiGet(`/api/audit?${params.toString()}`);
+  const rows = data.logs || [];
+  el("auditTableBody").innerHTML = rows.length
+    ? rows
+        .map(
+          (r) => `
+          <tr>
+            <td style="white-space:nowrap;font-family:var(--mono);color:#94a3b8">${escapeHtml((r.timestamp || "").slice(11, 19))}</td>
+            <td><code>${escapeHtml(r.event_type)}</code></td>
+            <td>${escapeHtml(r.task_type)}</td>
+            <td><span class="badge-pill ${statusBadgeClass(r.decision)}">${escapeHtml(r.decision)}</span></td>
+            <td><span class="badge-pill ${statusBadgeClass(r.severity)}">${escapeHtml(r.severity)}</span></td>
+            <td>${escapeHtml(r.reason)}</td>
+            <td style="white-space:nowrap;font-family:var(--mono)">${Number(r.processing_ms || 0).toFixed(1)} ms</td>
+          </tr>`
+        )
+        .join("")
+    : '<tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:24px">No audit logs match this filter.</td></tr>';
+}
+
+/* Policy Studio */
+function renderPolicyStudio() {
+  const table = el("policyMatrixTable");
+  if (!state.policies.length) return;
+  const head = `<thead><tr><th>Sensitive Field</th>${state.policies
+    .map((p) => `<th>${escapeHtml(p.name)}</th>`)
+    .join("")}</tr></thead>`;
+  const body = `<tbody>${state.entityTypes
+    .map(
+      (et) => `<tr>
+        <td><code>${escapeHtml(et)}</code></td>
+        ${state.policies
+          .map((p) => {
+            const mode = p.rules[et] || "MASK";
+            return `<td><button class="policy-cell-btn mode-${mode}" onclick="cyclePolicyRule('${p.id}','${et}','${mode}')">${escapeHtml(mode.replace("_", " "))}</button></td>`;
+          })
+          .join("")}
+      </tr>`
+    )
+    .join("")}</tbody>`;
+  table.innerHTML = head + body;
+
+  el("policyLimitsGrid").innerHTML = state.policies
+    .map(
+      (p) => `
+      <div class="limit-card">
+        <h4>${escapeHtml(p.name)}</h4>
+        <div class="muted-text">Actions Allowed: <strong>${p.allows_actions ? "Yes (Gated)" : "No (Read-Only)"}</strong></div>
+        <div class="muted-text">Auto-Allow Cap: <strong>${formatINR(p.auto_allow_limit_inr)}</strong></div>
+        <div class="muted-text">Approval Ceiling: <strong>${formatINR(p.approval_limit_inr)}</strong></div>
+      </div>`
+    )
+    .join("");
+}
+
+window.cyclePolicyRule = async function cyclePolicyRule(taskType, entityType, currentMode) {
+  const next = POLICY_MODES[(POLICY_MODES.indexOf(currentMode) + 1) % POLICY_MODES.length];
+  const data = await apiPost("/api/policies/rule", {
+    task_type: taskType,
+    entity_type: entityType,
+    mode: next,
+  });
+  const idx = state.policies.findIndex((p) => p.id === taskType);
+  if (idx !== -1) state.policies[idx] = data.policy;
+  renderPolicyStudio();
+  updateTaskPolicyHint();
+  showToast(`Updated ${taskType} → ${entityType}: ${next}`);
+};
+
+/* Metrics */
+async function loadMetrics() {
+  const m = await apiGet("/api/metrics");
+  el("kpiMasked").textContent = m.total_masked;
+  el("kpiDetectedMeta").textContent = `${m.total_detected} total detected`;
+  el("kpiLeaks").textContent = m.total_leaks_blocked;
+  el("kpiLeakRate").textContent = `${m.leakage_interception_pct}% interception`;
+  el("kpiPending").textContent = m.pending_actions;
+  el("kpiBlockedMeta").textContent = `${m.blocked_actions} hard-blocked`;
+  el("kpiLatency").textContent = `${m.avg_processing_ms} ms`;
+  el("kpiAccuracy").textContent = `${m.detection_accuracy_pct}% detection accuracy`;
+  el("pendingTabBadge").textContent = m.pending_actions;
+  el("auditTabBadge").textContent = m.audit_events;
+
+  el("metricsDetailGrid").innerHTML = `
+    <div class="metric-box"><div class="label">Detection Accuracy (Prototype)</div><div class="val">${m.detection_accuracy_pct}%</div></div>
+    <div class="metric-box"><div class="label">Leakage Interception Rate</div><div class="val">${m.leakage_interception_pct}%</div></div>
+    <div class="metric-box"><div class="label">False Positives Logged</div><div class="val">${m.total_false_positives}</div></div>
+    <div class="metric-box"><div class="label">Total Gateway Runs</div><div class="val">${m.total_runs}</div></div>
+  `;
+
+  const entries = Object.entries(m.entity_breakdown || {}).sort((a, b) => b[1] - a[1]);
+  const maxV = entries.reduce((mx, [, v]) => Math.max(mx, v), 1);
+  el("entityBreakdownBars").innerHTML = entries.length
+    ? entries
+        .map(
+          ([k, v]) => `
+          <div class="bar-row">
+            <div style="font-family:var(--mono);font-size:0.72rem">${escapeHtml(k)}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.max(5, (v / maxV) * 100)}%"></div></div>
+            <div class="bar-val">${v} hits</div>
+          </div>`
+        )
+        .join("")
+    : '<div class="muted-text">Run the gateway to collect entity metrics.</div>';
+}
+
+async function refreshAllViews() {
+  await Promise.all([loadMetrics(), loadApprovals(), loadAudit()]);
+}
+
+init().catch((err) => {
+  console.error(err);
+  showToast(`Failed to initialize: ${err.message}`);
+});
+
+</script>
+</body>
+</html>
